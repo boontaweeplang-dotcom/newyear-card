@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>มีอะไรจะบอก 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      font-family: 'Mali', sans-serif;
+      overflow: hidden;
+      background-color: #ffeef2;
+      background-image:
+        radial-gradient(#ffccd5 1.5px, transparent 1.5px),
+        linear-gradient(135deg, #fff0f3 0%, #ffe3ec 50%, #e8f0ff 100%);
+      background-size: 26px 26px, 100% 100%;
+    }
+
+    #swarmLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .plea-btn {
+      position: absolute;
+      pointer-events: auto;
+      border: 1px solid rgba(255, 77, 109, 0.45);
+      background: rgba(255, 255, 255, 0.92);
+      color: #c9184a;
+      font-family: 'Mali', sans-serif;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(255, 77, 109, 0.16);
+      transform: translate(-50%, -50%) scale(0.85);
+      transition: transform 0.18s ease;
+      touch-action: manipulation;
+    }
+    .plea-btn:hover {
+      background: #ff4d6d;
+      color: #fff;
+      z-index: 5;
+    }
+
+    .card {
+      position: relative;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      padding: clamp(22px, 5vw, 34px) clamp(18px, 4vw, 28px);
+      border-radius: 28px;
+      box-shadow: 0 20px 40px rgba(255, 107, 139, 0.22);
+      text-align: center;
+      width: 100%;
+      max-width: 420px;
+    }
+    .top-note {
+      font-size: clamp(12px, 3.5vw, 14px);
+      color: #e11d48;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .img-frame {
+      background: #fff;
+      padding: 10px 10px 20px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      display: inline-block;
+      margin-bottom: 16px;
+      transform: rotate(-1.5deg);
+    }
+    .img-frame img {
+      width: clamp(150px, 44vw, 220px);
+      height: clamp(150px, 44vw, 220px);
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+    h1 {
+      font-size: clamp(19px, 5vw, 24px);
+      color: #c9184a;
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
+    .wish {
+      font-size: clamp(13px, 3.8vw, 15px);
+      color: #52525b;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .counter {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e11d48;
+      background: #ffe3ec;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .counter.show { opacity: 1; }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 22px;
+    }
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4d6d, #e11d48);
+      color: #fff;
+      border: none;
+      padding: 12px 36px;
+      font-size: clamp(17px, 4.5vw, 20px);
+      font-weight: 700;
+      font-family: 'Mali', sans-serif;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+      touch-action: manipulation;
+    }
+    .hint {
+      font-size: clamp(12px, 3.5vw, 14px);
+      color: #ff4d6d;
+      font-weight: 700;
+      min-height: 22px;
+    }
+    #noBtn {
+      position: relative;
+      background: rgba(255, 255, 255, 0.96);
+      color: #6b7280;
+      border: 1.5px dashed #f4a4b4;
+      padding: 9px 26px;
+      font-size: clamp(14px, 3.8vw, 16px);
+      font-weight: 600;
+      font-family: 'Mali', sans-serif;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 3;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body>
+  <div id="swarmLayer" aria-hidden="false"></div>
+
+  <div class="card" id="card">
+    <div class="top-note" id="countdownText">ส่งท้ายปีเก่า ต้อนรับปีใหม่</div>
+    <div class="img-frame">
+      <img id="pic" src="pic1.gif" alt="cute" />
+    </div>
+    <h1>จะสิ้นปีแล้ว<br>มาเป็นแฟนกันได้ยัง?</h1>
+    <div class="counter" id="counter">ปุ่มอ้อน: 0 / 1,000</div>
+    <div class="actions">
+      <button id="yesBtn">เป็น 💖</button>
+      <div class="hint" id="hint"></div>
+      <button id="noBtn">ไม่เป็น</button>
+    </div>
+  </div>
+
+  <script>
+    const swarmLayer = document.getElementById('swarmLayer');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const hint = document.getElementById('hint');
+    const counter = document.getElementById('counter');
+    const pic = document.getElementById('pic');
+    const card = document.getElementById('card');
+    const countdownText = document.getElementById('countdownText');
+
+    // คำนวณจำนวนวันเหลือถึงปีใหม่ถัดไป (1 ม.ค.)
+    const now = new Date();
+    const nextNewYear = new Date(now.getFullYear() + 1, 0, 1);
+    const daysLeft = Math.max(1, Math.ceil((nextNewYear - now) / (1000 * 60 * 60 * 24)));
+    countdownText.textContent = `อีก ${daysLeft} วันจะขึ้นปีใหม่ ✨`;
+
+    // รูปตอนกด "ไม่เป็น" 3 รูป วนสลับไปเรื่อยๆ
+    const noPics = ['pic2.gif', 'pic4.gif', 'pic5.gif'];
+    const yesPic = 'pic3.gif';
+
+    const MAX_PLEAS = 1000;
+    let totalPleas = 0;
+
+    const phrases = [
+      'แน่ใจเหรอออ 🥺 ปุ่มอ้อนมาแล้วนะ',
+      'กดผิดป่ะเนี่ย ลองใหม่ๆ 😜',
+      'คิดดีๆ นะ เริ่มเยอะขึ้นเรื่อยๆ แล้ว 🙈',
+      'อ้อนจนเต็มจอแล้วนะ กดเป็นเถอะ 💖',
+      'ยอมแพ้เถอะ กด “เป็น” เลย!'
+    ];
+
+    const pleaLabels = [
+      'เป็นนะ 🥺', 'น้าาา', 'รับรักหน่อย', 'ง้อแล้วนะ',
+      'อย่ากดไม่เป็นเลย', '💖', 'ขอเป็นแฟน', 'ใจอ่อนหน่อย'
+    ];
+
+    const offsets = [
+      [60, -8], [-65, 12], [70, 20],
+      [-55, 24], [42, 26], [-42, 14]
+    ];
+
+    let count = 0;
+    let yesScale = 1;
+
+    function spawnPleas(amount) {
+      const canAdd = Math.min(amount, MAX_PLEAS - totalPleas);
+      if (canAdd <= 0) return;
+
+      const frag = document.createDocumentFragment();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      for (let i = 0; i < canAdd; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'plea-btn';
+        btn.textContent = pleaLabels[(totalPleas + i) % pleaLabels.length];
+
+        btn.style.left = (Math.random() * vw) + 'px';
+        btn.style.top = (Math.random() * vh) + 'px';
+        btn.style.fontSize = Math.round(10 + Math.random() * 5) + 'px';
+        btn.style.padding = '4px 10px';
+        const rot = (Math.random() * 24 - 12).toFixed(1);
+        const scale = (0.65 + Math.random() * 0.45).toFixed(2);
+        btn.style.transform = `translate(-50%, -50%) rotate(${rot}deg) scale(${scale})`;
+
+        btn.addEventListener('click', () => {
+          hint.textContent = 'ปุ่มอ้อนยอมแล้ว งั้นกด “เป็น” สีแดงเลย 💖';
+          yesScale = Math.min(1.55, yesScale + 0.06);
+          yesBtn.style.transform = `scale(${yesScale})`;
+        });
+
+        frag.appendChild(btn);
+      }
+
+      swarmLayer.appendChild(frag);
+      totalPleas += canAdd;
+      counter.textContent = `ปุ่มอ้อน: ${totalPleas.toLocaleString()} / ${MAX_PLEAS.toLocaleString()}`;
+      counter.classList.add('show');
+    }
+
+    noBtn.addEventListener('click', () => {
+      hint.textContent = phrases[Math.min(count, phrases.length - 1)];
+      pic.src = noPics[count % noPics.length];
+
+      const batch = count === 0 ? 120 : count === 1 ? 230 : 325;
+      spawnPleas(batch);
+
+      const [ox, oy] = offsets[count % offsets.length];
+      count++;
+
+      yesScale = Math.min(1.48, yesScale + 0.08);
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      const noScale = Math.max(0.72, 1 - count * 0.05);
+      noBtn.style.transform = `translate(${ox}px, ${oy}px) scale(${noScale})`;
+    });
+
+    yesBtn.addEventListener('click', () => {
+      swarmLayer.innerHTML = '';
+      confetti({
+        particleCount: 160,
+        spread: 85,
+        origin: { y: 0.6 },
+        colors: ['#ff4d6d', '#ffb3c1', '#ffffff', '#ffd166']
+      });
+      card.innerHTML = `
+        <div class="top-note">อีก ${daysLeft} วันจะขึ้นปีใหม่ ✨</div>
+        <div class="img-frame" style="transform: rotate(1.5deg);">
+          <img src="${yesPic}" alt="happy" />
+        </div>
+        <h1>เย้! เป็นแฟนกันแล้วนะ</h1>
+        <p class="wish">
+          ขอบคุณที่ตอบตกลงนะ ปีใหม่นี้และปีต่อๆ ไป<br>
+          ขอเคาต์ดาวน์ข้างๆ เธอเลย ขอให้ปีใหม่เป็นปีที่ดี<br>
+          ยิ้มเยอะๆ สุขภาพแข็งแรง และสมหวังทุกอย่างนะ 💖
+        </p>
+      `;
+    });
+  </script>
+</body>
+</html>
