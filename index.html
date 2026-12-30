@@ -190,11 +190,25 @@
     const card = document.getElementById('card');
     const countdownText = document.getElementById('countdownText');
 
-    // คำนวณจำนวนวันเหลือถึงปีใหม่ถัดไป (1 ม.ค.)
-    const now = new Date();
-    const nextNewYear = new Date(now.getFullYear() + 1, 0, 1);
-    const daysLeft = Math.max(1, Math.ceil((nextNewYear - now) / (1000 * 60 * 60 * 24)));
-    countdownText.textContent = `อีก ${daysLeft} วันจะขึ้นปีใหม่ ✨`;
+    // เคาต์ดาวน์สด (วัน : ชม. : นาที : วิ) ถึง 1 ม.ค. ของปีถัดไป
+    function updateCountdown() {
+      const current = new Date();
+      const target = new Date(current.getFullYear() + 1, 0, 1, 0, 0, 0);
+      const diff = Math.max(0, target - current);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      const label = `อีก ${days} วัน ${hours} ชม. ${mins} นาที ${secs} วิ จะขึ้นปีใหม่ ✨`;
+      countdownText.textContent = label;
+
+      const finalEl = document.getElementById('finalCountdown');
+      if (finalEl) finalEl.textContent = label;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
 
     // รูปตอนกด "ไม่เป็น" 3 รูป วนสลับไปเรื่อยๆ
     const noPics = ['pic2.gif', 'pic4.gif', 'pic5.gif'];
@@ -287,7 +301,7 @@
         colors: ['#ff4d6d', '#ffb3c1', '#ffffff', '#ffd166']
       });
       card.innerHTML = `
-        <div class="top-note">อีก ${daysLeft} วันจะขึ้นปีใหม่ ✨</div>
+        <div class="top-note" id="finalCountdown"></div>
         <div class="img-frame" style="transform: rotate(1.5deg);">
           <img src="${yesPic}" alt="happy" />
         </div>
@@ -298,6 +312,7 @@
           ยิ้มเยอะๆ สุขภาพแข็งแรง และสมหวังทุกอย่างนะ 💖
         </p>
       `;
+      updateCountdown();
     });
   </script>
 </body>
