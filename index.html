@@ -17,7 +17,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      padding: 14px;
       font-family: 'Mali', sans-serif;
       overflow: hidden;
       background-color: #ffeef2;
@@ -37,127 +37,126 @@
     .plea-btn {
       position: absolute;
       pointer-events: auto;
-      border: 1px solid rgba(255, 77, 109, 0.45);
-      background: rgba(255, 255, 255, 0.92);
-      color: #c9184a;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      color: #fff;
       font-family: 'Mali', sans-serif;
       font-weight: 700;
-      border-radius: 999px;
+      border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(255, 77, 109, 0.16);
-      transform: translate(-50%, -50%) scale(0.85);
-      transition: transform 0.18s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+      transform: translate(-50%, -50%) scale(0.4);
+      opacity: 0;
+      animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
       touch-action: manipulation;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+    @keyframes popIn {
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(var(--sc, 1));
+      }
     }
     .plea-btn:hover {
-      background: #ff4d6d;
-      color: #fff;
-      z-index: 5;
+      z-index: 10;
+      filter: brightness(1.06);
     }
 
     .card {
       position: relative;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 2px solid rgba(255, 255, 255, 0.95);
-      padding: clamp(22px, 5vw, 34px) clamp(18px, 4vw, 28px);
-      border-radius: 28px;
-      box-shadow: 0 20px 40px rgba(255, 107, 139, 0.22);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid #fff;
+      padding: clamp(20px, 4.5vw, 32px) clamp(16px, 4vw, 28px);
+      border-radius: 24px;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.22);
       text-align: center;
       width: 100%;
-      max-width: 420px;
+      max-width: 400px;
     }
     .top-note {
-      font-size: clamp(12px, 3.5vw, 14px);
+      font-size: clamp(12px, 3.4vw, 13.5px);
       color: #e11d48;
       font-weight: 700;
       margin-bottom: 10px;
     }
     .img-frame {
       background: #fff;
-      padding: 10px 10px 20px;
+      padding: 8px;
       border-radius: 16px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
       display: inline-block;
-      margin-bottom: 16px;
-      transform: rotate(-1.5deg);
+      margin-bottom: 14px;
     }
     .img-frame img {
-      width: clamp(150px, 44vw, 220px);
-      height: clamp(150px, 44vw, 220px);
+      width: clamp(150px, 44vw, 210px);
+      height: clamp(150px, 44vw, 210px);
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 12px;
       display: block;
     }
     h1 {
-      font-size: clamp(19px, 5vw, 24px);
-      color: #c9184a;
+      font-size: clamp(20px, 5.2vw, 25px);
+      color: #1f2937;
       margin: 0 0 12px;
-      line-height: 1.45;
+      line-height: 1.4;
     }
     .wish {
       font-size: clamp(13px, 3.8vw, 15px);
-      color: #52525b;
+      color: #4b5563;
       line-height: 1.65;
       margin: 0;
     }
     .counter {
-      display: inline-block;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      color: #e11d48;
-      background: #ffe3ec;
-      padding: 3px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      opacity: 0;
-      transition: opacity 0.2s ease;
+      color: #6b7280;
+      margin: 6px 0 14px;
+      min-height: 20px;
     }
-    .counter.show { opacity: 1; }
 
     .actions {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 12px;
-      padding-bottom: 22px;
+      padding-bottom: 16px;
     }
     #yesBtn {
-      background: linear-gradient(135deg, #ff4d6d, #e11d48);
+      background: #e11d48;
       color: #fff;
       border: none;
-      padding: 12px 36px;
-      font-size: clamp(17px, 4.5vw, 20px);
+      padding: 12px 44px;
+      font-size: clamp(18px, 4.8vw, 21px);
       font-weight: 700;
       font-family: 'Mali', sans-serif;
-      border-radius: 999px;
+      border-radius: 12px;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
       z-index: 2;
       touch-action: manipulation;
     }
     .hint {
-      font-size: clamp(12px, 3.5vw, 14px);
-      color: #ff4d6d;
+      font-size: clamp(12px, 3.5vw, 13.5px);
+      color: #e11d48;
       font-weight: 700;
-      min-height: 22px;
+      min-height: 20px;
     }
     #noBtn {
       position: relative;
-      background: rgba(255, 255, 255, 0.96);
-      color: #6b7280;
-      border: 1.5px dashed #f4a4b4;
-      padding: 9px 26px;
+      background: #fff;
+      color: #4b5563;
+      border: 1.5px solid #d1d5db;
+      padding: 10px 38px;
       font-size: clamp(14px, 3.8vw, 16px);
       font-weight: 600;
       font-family: 'Mali', sans-serif;
-      border-radius: 999px;
+      border-radius: 12px;
       cursor: pointer;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
       z-index: 3;
       touch-action: manipulation;
     }
@@ -172,9 +171,9 @@
       <img id="pic" src="pic1.gif" alt="cute" />
     </div>
     <h1>จะสิ้นปีแล้ว<br>มาเป็นแฟนกันได้ยัง?</h1>
-    <div class="counter" id="counter">ปุ่มอ้อน: 0 / 1,000</div>
     <div class="actions">
       <button id="yesBtn">เป็น 💖</button>
+      <div class="counter" id="counter"></div>
       <div class="hint" id="hint"></div>
       <button id="noBtn">ไม่เป็น</button>
     </div>
@@ -214,86 +213,117 @@
     const noPics = ['pic2.gif', 'pic4.gif', 'pic5.gif'];
     const yesPic = 'pic3.gif';
 
-    const MAX_PLEAS = 1000;
     let totalPleas = 0;
+    let isAccepted = false;
+    const spawnTimers = [];
 
-    const phrases = [
-      'แน่ใจเหรอออ 🥺 ปุ่มอ้อนมาแล้วนะ',
-      'กดผิดป่ะเนี่ย ลองใหม่ๆ 😜',
-      'คิดดีๆ นะ เริ่มเยอะขึ้นเรื่อยๆ แล้ว 🙈',
-      'อ้อนจนเต็มจอแล้วนะ กดเป็นเถอะ 💖',
-      'ยอมแพ้เถอะ กด “เป็น” เลย!'
+    const pleaColors = [
+      '#0ea5e9', '#ec4899', '#f97316', '#22c55e',
+      '#8b5cf6', '#ef4444', '#eab308', '#14b8a6'
     ];
 
     const pleaLabels = [
-      'เป็นนะ 🥺', 'น้าาา', 'รับรักหน่อย', 'ง้อแล้วนะ',
-      'อย่ากดไม่เป็นเลย', '💖', 'ขอเป็นแฟน', 'ใจอ่อนหน่อย'
+      'เป็นนะ 🥺', 'สงสารเค้าหน่อย', 'ง้อแล้วนะ', 'อย่าให้เค้าโสดข้ามปี',
+      'นะๆๆ เป็นเถอะ', 'กดผิดใช่ไหม', 'คิดใหม่ได้นะ', 'เคาต์ดาวน์ด้วยกันนะ',
+      'รับรักหน่อย', 'ใจร้ายอะ'
+    ];
+
+    const phrases = [
+      'ปุ่มอ้อนค่อยๆ ผุดขึ้นมาแล้วนะ 🥺',
+      'เพิ่มให้อีก 500 ปุ่มเลย 😜',
+      'เริ่มล้นจอแล้วนะ ยอมรับรักเถอะ 🙈',
+      'ง้อไม่หยุดแล้วนะ กดเป็นเถอะ 💖'
     ];
 
     const offsets = [
-      [60, -8], [-65, 12], [70, 20],
-      [-55, 24], [42, 26], [-42, 14]
+      [48, -6], [-54, 10], [58, 16], [-45, 20], [36, 18], [-36, 8]
     ];
 
     let count = 0;
     let yesScale = 1;
 
-    function spawnPleas(amount) {
-      const canAdd = Math.min(amount, MAX_PLEAS - totalPleas);
-      if (canAdd <= 0) return;
-
+    function createBatchFragment(amount, seedOffset) {
       const frag = document.createDocumentFragment();
       const vw = window.innerWidth;
       const vh = window.innerHeight;
 
-      for (let i = 0; i < canAdd; i++) {
+      for (let i = 0; i < amount; i++) {
+        const idx = seedOffset + i;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'plea-btn';
-        btn.textContent = pleaLabels[(totalPleas + i) % pleaLabels.length];
+        btn.textContent = pleaLabels[idx % pleaLabels.length];
+        btn.style.background = pleaColors[idx % pleaColors.length];
 
-        btn.style.left = (Math.random() * vw) + 'px';
-        btn.style.top = (Math.random() * vh) + 'px';
-        btn.style.fontSize = Math.round(10 + Math.random() * 5) + 'px';
-        btn.style.padding = '4px 10px';
-        const rot = (Math.random() * 24 - 12).toFixed(1);
-        const scale = (0.65 + Math.random() * 0.45).toFixed(2);
-        btn.style.transform = `translate(-50%, -50%) rotate(${rot}deg) scale(${scale})`;
+        const x = Math.random() * vw;
+        const y = Math.random() * vh;
+        const rot = (Math.random() * 16 - 8).toFixed(1);
+        const scale = (0.78 + Math.random() * 0.34).toFixed(2);
+        const fontSize = Math.round(10.5 + Math.random() * 4);
+
+        btn.style.left = x + 'px';
+        btn.style.top = y + 'px';
+        btn.style.fontSize = fontSize + 'px';
+        btn.style.padding = '5px 10px';
+        btn.style.setProperty('--rot', rot + 'deg');
+        btn.style.setProperty('--sc', scale);
 
         btn.addEventListener('click', () => {
-          hint.textContent = 'ปุ่มอ้อนยอมแล้ว งั้นกด “เป็น” สีแดงเลย 💖';
-          yesScale = Math.min(1.55, yesScale + 0.06);
+          hint.textContent = 'ปุ่มอ้อนง้อสำเร็จ กด “เป็น” สีแดงเลย 💖';
+          yesScale = Math.min(1.38, yesScale + 0.04);
           yesBtn.style.transform = `scale(${yesScale})`;
         });
 
         frag.appendChild(btn);
       }
+      return frag;
+    }
 
-      swarmLayer.appendChild(frag);
-      totalPleas += canAdd;
-      counter.textContent = `ปุ่มอ้อน: ${totalPleas.toLocaleString()} / ${MAX_PLEAS.toLocaleString()}`;
-      counter.classList.add('show');
+    // ค่อยๆ ผุดเป็นระลอกย่อยๆ (เช่น 50 ปุ่มต่อรอบ) จนครบจำนวนที่ขอ
+    function spawnPleasGradually(totalAmount) {
+      const chunkSize = 50;
+      const waves = Math.ceil(totalAmount / chunkSize);
+      let spawned = 0;
+
+      for (let w = 0; w < waves; w++) {
+        const timer = setTimeout(() => {
+          if (isAccepted) return;
+          const amount = Math.min(chunkSize, totalAmount - spawned);
+          const frag = createBatchFragment(amount, totalPleas);
+          swarmLayer.appendChild(frag);
+
+          spawned += amount;
+          totalPleas += amount;
+          counter.textContent = `ปุ่มอ้อนขึ้นมาแล้ว ${totalPleas.toLocaleString()} ปุ่ม`;
+        }, w * 85);
+
+        spawnTimers.push(timer);
+      }
     }
 
     noBtn.addEventListener('click', () => {
       hint.textContent = phrases[Math.min(count, phrases.length - 1)];
       pic.src = noPics[count % noPics.length];
 
-      const batch = count === 0 ? 120 : count === 1 ? 230 : 325;
-      spawnPleas(batch);
+      // กดครั้งแรก 250 ปุ่ม รอบต่อไปทีละ 500 ปุ่ม (ไม่จำกัดเพดาน)
+      const batch = count === 0 ? 250 : 500;
+      spawnPleasGradually(batch);
 
       const [ox, oy] = offsets[count % offsets.length];
       count++;
 
-      yesScale = Math.min(1.48, yesScale + 0.08);
+      yesScale = Math.min(1.32, yesScale + 0.06);
       yesBtn.style.transform = `scale(${yesScale})`;
 
-      const noScale = Math.max(0.72, 1 - count * 0.05);
+      const noScale = Math.max(0.76, 1 - count * 0.04);
       noBtn.style.transform = `translate(${ox}px, ${oy}px) scale(${noScale})`;
     });
 
     yesBtn.addEventListener('click', () => {
+      isAccepted = true;
+      while (spawnTimers.length) clearTimeout(spawnTimers.pop());
       swarmLayer.innerHTML = '';
+
       confetti({
         particleCount: 160,
         spread: 85,
@@ -302,7 +332,7 @@
       });
       card.innerHTML = `
         <div class="top-note" id="finalCountdown"></div>
-        <div class="img-frame" style="transform: rotate(1.5deg);">
+        <div class="img-frame">
           <img src="${yesPic}" alt="happy" />
         </div>
         <h1>เย้! เป็นแฟนกันแล้วนะ</h1>
